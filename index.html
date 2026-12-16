@@ -2,6 +2,16 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* 카카오톡 안에서는 발음 재생이 안 되므로 기본 브라우저로 넘김 */
+if(/KAKAOTALK/i.test(navigator.userAgent)){
+  var kkUrl="kakaotalk://web/openExternal?url="+encodeURIComponent(location.href);
+  location.href=kkUrl;
+  addEventListener("DOMContentLoaded",function(){
+    var a=document.createElement("a");a.href=kkUrl;a.textContent="🔊 소리가 나려면 여기를 눌러 크롬·사파리로 열어 주세요";
+    a.style.cssText="position:sticky;top:0;display:block;z-index:9999;background:#f15a24;color:#fff;font-weight:700;text-align:center;padding:14px 12px;text-decoration:none";
+    document.body.insertBefore(a,document.body.firstChild);
+  });
+}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>원팀영어 초등 영단어 1000</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
