@@ -13,7 +13,7 @@ if(/KAKAOTALK/i.test(navigator.userAgent)){
   });
 }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>원팀영어 초등 영단어 1000</title>
+<title>원팀영어 워드몬</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
@@ -332,7 +332,7 @@ h1,h2,.cta,.tab,.sbtn{font-family:var(--font-display);font-weight:400}
 </style>
 </head>
 <body>
-<div class="app" id="app"><div class="boot"><b>원팀영어 초등 영단어 1000</b><span id="bootmsg">불러오는 중…</span><span style="font-size:12.5px;max-width:300px;margin-top:14px">이 화면이 계속 보이면 파일 미리보기로 연 것일 수 있어요. 선생님이 보내 준 인터넷 링크(https://)를 사파리에서 열어 주세요.</span></div></div>
+<div class="app" id="app"><div class="boot"><b>원팀영어 워드몬</b><span id="bootmsg">불러오는 중…</span><span style="font-size:12.5px;max-width:300px;margin-top:14px">이 화면이 계속 보이면 파일 미리보기로 연 것일 수 있어요. 선생님이 보내 준 인터넷 링크(https://)를 사파리에서 열어 주세요.</span></div></div>
 <div id="modal"></div>
 <div id="soundhelp" hidden></div>
 <div id="fx" aria-hidden="true"></div>
@@ -368,7 +368,8 @@ let S=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 function nextDay(){for(let d=1;d<=TOTAL_DAYS;d++)if(!S.done[d])return d;return TOTAL_DAYS}
-const isOpen=d=>d===1||!!S.done[d-1]||!!S.done[d];
+/* 새 Day는 하루에 하나만. 끝낸 Day 복습은 언제든 가능 */
+const isOpen=d=>!!S.done[d]||((d===1||!!S.done[d-1])&&todayDone()===0);
 const dayWords=d=>WORDS.slice((d-1)*PER,d*PER);
 const doneCount=()=>Object.keys(S.done).length;
 const todayDone=()=>Object.values(S.done).filter(x=>x.date===today()).length;
@@ -501,29 +502,30 @@ function burst(friends){
 let TAB="home", SHOWALL=false;
 function topbar(){
   const n=Object.keys(S.wrong).length;
-  return `<header class="top"><div class="brand"><img class="logo" src="${LOGO}" alt="원팀영어"><div>원팀영어<small>초등 영단어</small></div></div>
+  return `<header class="top"><div class="brand"><img class="logo" src="${LOGO}" alt="원팀영어"><div>워드몬<small>원팀영어 초등 영단어</small></div></div>
   <div class="topr"><button class="gear" data-voice aria-label="소리 설정">${ICON.voice}</button><nav class="tabs" role="tablist"><button class="tab" role="tab" data-tab="home" aria-selected="${TAB==="home"}">학습</button><button class="tab" role="tab" data-tab="wrong" aria-selected="${TAB==="wrong"}">오답${n?` ${n}`:""}</button></nav></div></header>`;
 }
 function home(){
   const nd=nextDay(), allDone=doneCount()>=TOTAL_DAYS;
   const learned=doneCount()*PER, wrongN=Object.keys(S.wrong).length;
   const td=todayDone(), who=S.name?esc(S.name)+" 친구, ":"";
+  const wait=!allDone&&td>0;
   const limit=SHOWALL?TOTAL_DAYS:Math.min(TOTAL_DAYS,Math.max(20,Math.ceil((nd+5)/5)*5));
   let grid="";
   for(let d=1;d<=limit;d++){
     const r=S.done[d], open=isOpen(d), cls=r?"done":(d===nd?"next":(open?"":"lock"));
-    const inner=r?`<span class="sticker">${chimg(IDS[(d-1)%4])}</span><small>Day ${d}</small>`:`${open?d:"🔒"}<small>${d===nd?"오늘":open?"":d}</small>`;
+    const inner=r?`<span class="sticker">${chimg(IDS[(d-1)%4])}</span><small>Day ${d}</small>`:`${open?d:"🔒"}<small>${d===nd?(open?"오늘":"내일"):open?"":d}</small>`;
     grid+=`<button class="day ${cls}" data-day="${d}" ${open?"":"disabled aria-disabled=\"true\""} aria-label="Day ${d}${r?" 완료":""}">${inner}</button>`;
   }
   return `
   ${topbar()}
   <section class="hero">
-    <div class="bubble">${who}${allDone?"1000단어를 다 모았어! 🏆":td>0?"오늘도 해냈어! 더 해 볼래?":"우리랑 단어 모으러 가자!"}</div>
+    <div class="bubble">${who}${allDone?"1000단어를 다 모았어! 🏆":td>0?"오늘 단어 성공! 내일 또 만나!":"우리랑 단어 모으러 가자!"}</div>
     ${gang()}
     <div class="dayno num">Day ${nd}<small> / ${TOTAL_DAYS}</small></div>
     <div class="phase">${TIER[dayWords(nd)[0].t]}</div>
     <div class="preview">${dayWords(nd).map(w=>`<span class="chip">${esc(w.w)}</span>`).join("")}</div>
-    <button class="cta" data-start="${nd}">${S.done[nd]?"다시 하기":"시작하기"} 🚀</button>
+    ${wait?`<button class="cta" disabled>Day ${nd}은 내일 열려요 🌙</button>`:`<button class="cta" data-start="${nd}">${S.done[nd]?"다시 하기":"시작하기"} 🚀</button>`}
   </section>
   <div class="stats">
     <div class="stat"><div class="v num">${learned}<small>/1000</small></div><div class="k">📚 모은 단어</div><div class="bar"><i style="width:${doneCount()/TOTAL_DAYS*100}%"></i></div></div>
@@ -533,7 +535,7 @@ function home(){
   <div class="sec-h"><h2>스티커 모으기</h2><span>Day를 끝내면 친구 스티커!</span></div>
   <div class="days">${grid}</div>
   ${limit<TOTAL_DAYS?`<button class="cta ghost more" id="showall">전체 ${TOTAL_DAYS}일 보기</button>`:""}
-  <p class="foot">원팀영어 · 초등 영단어 1000 · 학습 기록은 이 기기의 브라우저에 저장돼요</p>`;
+  <p class="foot">원팀영어 · 워드몬 · 학습 기록은 이 기기의 브라우저에 저장돼요</p>`;
 }
 function wrongPage(){
   const items=Object.entries(S.wrong).map(([i,c])=>({w:WORDS[+i],c})).sort((a,b)=>b.c-a.c);
@@ -541,7 +543,7 @@ function wrongPage(){
   return `${topbar()}
   ${guide("ig","오답노트",items.length?"헷갈린 단어를 다시 잡아 보자!":"틀린 단어가 하나도 없어!")}
   ${items.length?`<button class="cta" id="wrongtest">오답 테스트 ${Math.min(CUM_N,items.length)}문제 풀기 ${ICON.arrow}</button><div class="list" style="margin-top:18px">${rows}</div>`:`<div class="empty">틀린 단어가 생기면 여기에 모여요.</div>`}
-  <p class="foot">원팀영어 · 초등 영단어 1000</p>`;
+  <p class="foot">원팀영어 · 워드몬</p>`;
 }
 
 /* ---------- 학습 플로우 ---------- */
@@ -629,6 +631,7 @@ function stageResult(){
     ${gang()}
     <h1>${msg}</h1>
     <p>${F.mode==="wrong"?`${F.fixed}개 단어가 오답노트에서 빠졌어요.`:`Day ${F.day} 완료! ${NAME[IDS[(F.day-1)%4]]} 스티커를 받았어요.`}</p>
+    ${F.mode==="day"&&F.day<TOTAL_DAYS&&!isOpen(F.day+1)?`<p><b>Day ${F.day+1}은 내일 열려요 🌙</b></p>`:""}
     <div class="scores"><div class="stat"><div class="v num">${got}<small>/${tot}</small></div><div class="k">맞힌 문제</div></div><div class="stat"><div class="v num">${S.streak||0}<small>일</small></div><div class="k">연속 학습</div></div></div>
   </div>
   ${wl.length?`<div class="sec-h"><h2>다시 볼 단어</h2><span>오답노트에 저장됐어요</span></div><div class="list">${rows}</div>`:""}
@@ -638,7 +641,7 @@ function finishDay(){
   if(F.mode==="day"){
     const t=today();
     if(S.last!==t){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();S.streak=S.last===ys?(S.streak||0)+1:1;S.last=t}
-    S.done[F.day]={quiz:F.quizScore,cum:F.cum.length?F.cumScore:null,cumN:F.cum.length,date:t};
+    S.done[F.day]={quiz:F.quizScore,cum:F.cum.length?F.cumScore:null,cumN:F.cum.length,date:(S.done[F.day]||{}).date||t};
   }
   save();F.stage=4;sfxWin();burst(true);
 }
@@ -741,7 +744,7 @@ document.getElementById("modal").addEventListener("keydown",e=>{
 
 /* ---------- 이름 입력 ---------- */
 function askName(){
-  $("#modal").innerHTML=`<div class="modal"><form class="sheet" id="nameform"><img src="${LOGO}" alt="원팀영어">${gang()}<h2>초등 영단어 1000</h2><p>하루 5개씩, 친구들과 단어를 모아요!<br>이름을 알려 줄래?</p><label for="nm" class="hint" style="display:block;margin-bottom:6px">이름</label><input id="nm" maxlength="12" autocomplete="off" placeholder="내 이름"><button class="cta" type="submit">시작하기</button></form></div>`;
+  $("#modal").innerHTML=`<div class="modal"><form class="sheet" id="nameform"><img src="${LOGO}" alt="원팀영어">${gang()}<h2>워드몬</h2><p>하루 5개씩, 친구들과 단어를 모아요!<br>이름을 알려 줄래?</p><label for="nm" class="hint" style="display:block;margin-bottom:6px">이름</label><input id="nm" maxlength="12" autocomplete="off" placeholder="내 이름"><button class="cta" type="submit">시작하기</button></form></div>`;
   $("#nameform").addEventListener("submit",e=>{e.preventDefault();const v=$("#nm").value.trim();if(!v){$("#nm").focus();return}S.name=v;save();$("#modal").innerHTML="";render()});
   setTimeout(()=>{const i=$("#nm");if(i)i.focus()},50);
 }
