@@ -13,7 +13,7 @@ if(/KAKAOTALK/i.test(navigator.userAgent)){
   });
 }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Word On · 원팀영어 워드몬</title>
+<title>워드온 · 원팀영어 Word On</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -371,7 +371,7 @@ body{background:var(--bg)}
 </style>
 </head>
 <body>
-<div class="app" id="app"><div class="boot"><b>원팀영어 워드몬</b><span id="bootmsg">불러오는 중…</span><span style="font-size:12.5px;max-width:300px;margin-top:14px">이 화면이 계속 보이면 파일 미리보기로 연 것일 수 있어요. 선생님이 보내 준 인터넷 링크(https://)를 사파리에서 열어 주세요.</span></div></div>
+<div class="app" id="app"><div class="boot"><b>원팀영어 워드온</b><span id="bootmsg">불러오는 중…</span><span style="font-size:12.5px;max-width:300px;margin-top:14px">이 화면이 계속 보이면 파일 미리보기로 연 것일 수 있어요. 선생님이 보내 준 인터넷 링크(https://)를 사파리에서 열어 주세요.</span></div></div>
 <div id="modal"></div>
 <div id="soundhelp" hidden></div>
 <div id="fx" aria-hidden="true"></div>
@@ -548,7 +548,7 @@ function burst(friends){
 let TAB="home", SHOWALL=false;
 function topbar(){
   const n=Object.keys(S.wrong).length;
-  return `<header class="top"><div class="brand"><img class="logo" src="${LOGO}" alt="원팀영어"><div class="wobrand"><div class="wo" role="img" aria-label="Word On"><span>Word</span><span class="on"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#FFD84D"/><path d="M35 33A25 25 0 1 0 65 33M50 21V50" fill="none" stroke="#2E2A28" stroke-width="10" stroke-linecap="round"/></svg>n</span></div><small>초등 워드몬</small></div></div>
+  return `<header class="top"><div class="brand"><img class="logo" src="${LOGO}" alt="원팀영어"><div class="wobrand"><div class="wo" role="img" aria-label="Word On"><span>Word</span><span class="on"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#FFD84D"/><path d="M35 33A25 25 0 1 0 65 33M50 21V50" fill="none" stroke="#2E2A28" stroke-width="10" stroke-linecap="round"/></svg>n</span></div><small>초등 워드온</small></div></div>
   <div class="topr"><button class="gear" data-voice aria-label="소리 설정">${ICON.voice}</button><nav class="tabs" role="tablist"><button class="tab" role="tab" data-tab="home" aria-selected="${TAB==="home"}">학습</button><button class="tab" role="tab" data-tab="wrong" aria-selected="${TAB==="wrong"}">오답${n?` ${n}`:""}</button></nav></div></header>`;
 }
 function home(){
@@ -790,7 +790,7 @@ document.getElementById("modal").addEventListener("keydown",e=>{
 
 /* ---------- 이름 입력 ---------- */
 function askName(){
-  $("#modal").innerHTML=`<div class="modal"><form class="sheet" id="nameform"><img src="${LOGO}" alt="원팀영어">${gang()}<div class="wo big" role="img" aria-label="Word On"><span>Word</span><span class="on"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#FFD84D"/><path d="M35 33A25 25 0 1 0 65 33M50 21V50" fill="none" stroke="#2E2A28" stroke-width="10" stroke-linecap="round"/></svg>n</span></div><span class="pos">초등 영단어 · 워드몬</span><p>하루 5개씩, 친구들과 단어를 모아요!<br>이름을 알려 줄래?</p><label for="nm" class="hint" style="display:block;margin-bottom:6px">이름</label><input id="nm" maxlength="12" autocomplete="off" placeholder="내 이름"><button class="cta" type="submit">시작하기</button></form></div>`;
+  $("#modal").innerHTML=`<div class="modal"><form class="sheet" id="nameform"><img src="${LOGO}" alt="원팀영어">${gang()}<div class="wo big" role="img" aria-label="Word On"><span>Word</span><span class="on"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#FFD84D"/><path d="M35 33A25 25 0 1 0 65 33M50 21V50" fill="none" stroke="#2E2A28" stroke-width="10" stroke-linecap="round"/></svg>n</span></div><span class="pos">초등 영단어 · 워드온</span><p>하루 5개씩, 친구들과 단어를 모아요!<br>이름을 알려 줄래?</p><label for="nm" class="hint" style="display:block;margin-bottom:6px">이름</label><input id="nm" maxlength="12" autocomplete="off" placeholder="내 이름"><button class="cta" type="submit">시작하기</button></form></div>`;
   $("#nameform").addEventListener("submit",e=>{e.preventDefault();const v=$("#nm").value.trim();if(!v){$("#nm").focus();return}S.name=v;save();$("#modal").innerHTML="";render()});
   setTimeout(()=>{const i=$("#nm");if(i)i.focus()},50);
 }
